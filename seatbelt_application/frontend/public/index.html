@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seatbelt Detection System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🚗 Seatbelt Detection</h1>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#upload" class="nav-link">Upload</a></li>
+                <li><a href="#webcam" class="nav-link">Webcam</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>AI-Powered Seatbelt Detection</h2>
+            <p>Detect seatbelt usage with advanced deep learning</p>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="upload-tab">📤 Image Upload</button>
+            <button class="tab-btn" data-tab="webcam-tab">📹 Webcam Stream</button>
+        </div>
+
+        <!-- ==================== UPLOAD SECTION ==================== -->
+        <div id="upload-tab" class="tab-content active">
+            <div class="upload-section">
+                <h3>Upload Image for Analysis</h3>
+                
+                <div class="upload-area" id="uploadArea">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h4>Drag & Drop Image Here</h4>
+                    <p>or click to browse</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <p>Selected: <span id="fileName"></span></p>
+                    <img id="previewImage" src="" alt="Preview" class="preview-image">
+                </div>
+
+                <button class="btn btn-primary" id="uploadBtn" style="display: none;">
+                    🚀 Analyze Image
+                </button>
+            </div>
+
+            <!-- Results -->
+            <div class="results-section" id="uploadResults" style="display: none;">
+                <h3>Detection Results</h3>
+                <div class="result-card">
+                    <div class="result-status" id="resultStatus"></div>
+                    <p>Confidence: <span id="resultConfidence"></span>%</p>
+                    <p>Result: <span id="resultText"></span></p>
+                </div>
+                <button class="btn btn-secondary" id="uploadAgainBtn">Upload Another Image</button>
+            </div>
+
+            <!-- Loading -->
+            <div class="loading" id="uploadLoading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing image...</p>
+            </div>
+        </div>
+
+        <!-- ==================== WEBCAM SECTION ==================== -->
+        <div id="webcam-tab" class="tab-content">
+            <div class="webcam-section">
+                <h3>Real-Time Seatbelt Detection</h3>
+
+                <div class="webcam-controls">
+                    <button class="btn btn-primary" id="startWebcamBtn">▶️ Start Webcam</button>
+                    <button class="btn btn-danger" id="stopWebcamBtn" style="display: none;">⏹️ Stop Webcam</button>
+                    <button class="btn btn-secondary" id="captureFrameBtn" style="display: none;">📸 Capture Frame</button>
+                </div>
+
+                <div class="webcam-container">
+                    <video id="webcamVideo" playsinline></video>
+                    <canvas id="canvasOverlay" style="display: none;"></canvas>
+                </div>
+
+                <div class="webcam-info">
+                    <div class="info-box">
+                        <p>Status: <span id="webcamStatus">Offline</span></p>
+                        <p>FPS: <span id="webcamFPS">0</span></p>
+                    </div>
+                    <div class="info-box">
+                        <p>Last Detection: <span id="lastDetection">N/A</span></p>
+                        <p>Confidence: <span id="webcamConfidence">0</span>%</p>
+                    </div>
+                </div>
+
+                <!-- Webcam Results -->
+                <div class="results-section" id="webcamResults" style="display: none;">
+                    <h3>Latest Detection</h3>
+                    <div class="result-card">
+                        <div class="result-status" id="webcamResultStatus"></div>
+                        <p>Confidence: <span id="webcamResultConfidence"></span>%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Seatbelt Detection System. All rights reserved.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
